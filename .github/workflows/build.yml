@@ -34,9 +34,11 @@ jobs:
 
       - name: Build Rootless DEB for Dopamine
         run: |
+          SDK_VER=$(ls "$THEOS/sdks" | grep -E '^iPhoneOS1[5-7]\.[0-9]+\.sdk$' | sed -E 's/iPhoneOS(.*)\.sdk/\1/' | sort -V | tail -n 1)
+          echo "Using patched SDK: $SDK_VER"
           PROJECT_DIR=$(dirname "$(find src -maxdepth 3 -name "Makefile" | head -n 1)")
           cd "$PROJECT_DIR"
-          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless TARGET=iphone:clang:latest:15.0 ARCHS="arm64 arm64e"
+          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless TARGET="iphone:clang:${SDK_VER}:15.0" ARCHS="arm64 arm64e"
           mkdir -p "${{ github.workspace }}/out"
           cp packages/*.deb "${{ github.workspace }}/out/"
 
