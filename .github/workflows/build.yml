@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
@@ -26,7 +26,6 @@ jobs:
           sdks-branch: 'main'
           altlist: 'true'
           libgcuniversal: 'true'
-          libsandy: 'true'
           comet: 'true'
           orion: 'true'
 
