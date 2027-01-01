@@ -1,0 +1,45 @@
+name: Build Rootless DEB
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unpack ZIP archive
+        run: |
+          mkdir -p src
+          unzip -q "*.zip" -d src
+
+      - name: Setup Theos
+        uses: waruhachi/theos-action@v2.6.5
+        with:
+          theos-src: 'waruhachi/theos'
+          theos-branch: 'main'
+          sdks-src: 'waruhachi/sdks'
+          sdks-branch: 'main'
+          altlist: 'true'
+          libgcuniversal: 'true'
+          libsandy: 'true'
+          comet: 'true'
+          orion: 'true'
+
+      - name: Build Rootless DEB for Dopamine
+        run: |
+          PROJECT_DIR=$(dirname "$(find src -maxdepth 3 -name "Makefile" | head -n 1)")
+          cd "$PROJECT_DIR"
+          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          mkdir -p "${{ github.workspace }}/out"
+          cp packages/*.deb "${{ github.workspace }}/out/"
+
+      - name: Upload DEB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaxSafeBatteryPack-Rootless-DEB
+          path: out/*.deb
