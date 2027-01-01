@@ -12,6 +12,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Select active Xcode
+        run: |
+          XCODE_PATH=$(ls -d /Applications/Xcode*.app | tail -n 1)
+          sudo xcode-select -s "$XCODE_PATH/Contents/Developer"
+
       - name: Unpack ZIP archive
         run: |
           mkdir -p src
@@ -26,8 +31,6 @@ jobs:
           sdks-branch: 'main'
           altlist: 'true'
           libgcuniversal: 'true'
-          comet: 'true'
-          orion: 'true'
 
       - name: Build Rootless DEB for Dopamine
         run: |
