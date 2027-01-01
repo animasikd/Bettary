@@ -36,7 +36,7 @@ jobs:
         run: |
           PROJECT_DIR=$(dirname "$(find src -maxdepth 3 -name "Makefile" | head -n 1)")
           cd "$PROJECT_DIR"
-          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless TARGET=iphone:clang:latest:15.0 ARCHS="arm64 arm64e"
           mkdir -p "${{ github.workspace }}/out"
           cp packages/*.deb "${{ github.workspace }}/out/"
 
